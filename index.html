@@ -1,328 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Abdullah portfolio</title>
-<meta name="claude:search" content="A dark one-screen portfolio where colored name tags drift like live cursors across a dotted canvas. Click a tag to open a card about a project or section, with key numbers and links to live demos and code. A toolbar at the bottom holds a list view and a contact button. It resembles a multiplayer design canvas.">
-<meta name="description" content="Muhammad Abdullah, AI/ML engineer in Lahore. NLP, computer vision and privacy-first healthcare AI, from model training to live deployment.">
-<meta property="og:title" content="Muhammad Abdullah, AI/ML engineer">
-<meta property="og:description" content="NLP, computer vision and privacy-first healthcare AI. SignBridge, PrivyMed, FetalGuard AI, TurbineWatch and more.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060607">
+<meta name="description" content="Muhammad Abdullah, AI/ML engineer and full-stack cloud developer in Lahore. Projects in sign language recognition, clinical privacy, time series and collaborative software.">
+<title>Muhammad Abdullah — AI/ML Engineer &amp; Full-Stack Cloud Dev</title>
+<link rel="canonical" href="https://thecipher-dev.github.io/abdu11ah11-code.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecipher-dev.github.io/abdu11ah11-code.github.io/">
+<meta property="og:title" content="Muhammad Abdullah, AI/ML engineer">
+<meta property="og:description" content="Machine learning tools that translate sign language, protect patient privacy and spot early signs of equipment failure.">
 <meta property="og:image" content="https://thecipher-dev.github.io/abdu11ah11-code.github.io/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Colored name tags drift like live cursors on a dark dotted canvas under the name Muhammad Abdullah.">
+<meta property="og:image:alt" content="The word Portfolio in large red letters behind a portrait of Muhammad Abdullah made of white dots.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://thecipher-dev.github.io/abdu11ah11-code.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0e'/%3E%3Cpath d='M8 6l17 9-7.5 2L13.5 26z' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff4a2c'/%3E%3Cpath d='m6 23 7-15h4l-7 15zm9 0 5-12 6 12h-4l-2-5-1 5z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b0b0e;--panel:#141418;--line:#2a2a31;--ink:#f1f1f3;--mute:#a7a7b2;--hot:#ff5a1f;--sel:#5ab0ff}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:560px;
-  background-image:radial-gradient(ellipse 70% 55% at 60% 55%,rgba(90,176,255,.07),transparent 70%),radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.2px);
-  background-size:auto,22px 22px}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
-
-/* header */
-header{padding:clamp(20px,4vw,44px) max(5vw,16px) 8px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
-.sel{position:relative;display:inline-block;padding:6px 12px;outline:1px solid var(--sel)}
-.sel i{position:absolute;width:7px;height:7px;background:var(--bg);border:1px solid var(--sel)}
-.sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}.sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
-h1{margin:0;font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.who p{margin:14px 0 0;max-width:58ch;color:var(--mute);font-size:17px}
-.hint{margin:0;color:var(--mute);font-size:14px;max-width:30ch}
-.hint b{color:var(--ink);font-weight:600}
-
-/* canvas of tags */
-main{flex:1;position:relative;margin:0 max(5vw,16px);min-height:300px}
-#field{position:absolute;inset:0}
-.tag{position:absolute;left:0;top:0;border:0;background:none;padding:0}
-#field.ready .tag{transition:left .5s,top .5s}
-.tag .f{display:block;animation:drift var(--d) ease-in-out var(--dl) infinite alternate}
-.tag svg{display:block;width:20px;height:22px;filter:none}
-.tag .l{display:block;margin:-4px 0 0 14px;padding:7px 13px;border-radius:10px;background:var(--c);color:#111;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .15s}
-.tag:hover .l,.tag:focus-visible .l{transform:scale(1.08)}
-.tag:hover .f{animation-play-state:paused}
-@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(var(--x1),var(--y1))}100%{transform:translate(var(--x2),var(--y2))}}
-
-/* list view */
-#list{position:absolute;inset:0;overflow:auto;display:none;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;padding:8px 0 16px}
-main.listing #field{display:none}
-main.listing #list{display:grid}
-.row{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px 16px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(20,20,24,.85)}
-.row:hover{border-color:#3d3d46}
-.row i{flex:none;width:12px;height:12px;border-radius:4px;margin-top:6px;background:var(--c)}
-.row b{display:block;font-weight:600}
-.row small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-
-/* bottom toolbar */
-footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px max(5vw,16px) max(18px,env(safe-area-inset-bottom,0px))}
-.logo{justify-self:start;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;letter-spacing:-.02em}
-.bar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:rgba(20,20,24,.92);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.bar .name{padding:0 12px;font-size:14px;color:var(--mute);white-space:nowrap}
-.bar .name b{color:var(--ink);font-weight:600}
-.bar button{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:#1c1c22;font-weight:600;font-size:15px}
-.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bar .hire{background:var(--hot);border-color:var(--hot);color:#160700}
-.bar .hire:hover{filter:brightness(1.08)}
-.loc{justify-self:end;font-size:14px;color:var(--mute)}
-
-/* card */
-dialog{padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);width:min(580px,calc(100% - 32px));max-height:min(86vh,780px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(5,5,8,.68)}
-.in{padding:28px clamp(20px,4vw,32px) 28px;overflow:auto;max-height:inherit}
-.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--mute);font-size:26px;line-height:1}
-.x:hover{background:#1f1f25;color:var(--ink)}
-.kind{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
-.kind i{width:10px;height:10px;border-radius:3px;background:var(--c)}
-h2{margin:8px 44px 6px 0;font-size:clamp(30px,4vw,38px);line-height:1.05;letter-spacing:-.02em}
-.sum{margin:0 0 18px;font-size:18px;line-height:1.45}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:0 0 18px}
-.facts div{padding:14px;border-radius:14px;background:#1b1b21}
-.facts b{display:block;font-size:32px;line-height:1.05;color:var(--c);font-weight:700;letter-spacing:-.02em}
-.facts span{display:block;margin-top:6px;font-size:14px;color:var(--mute);line-height:1.35}
-.in p{margin:0 0 14px;color:#d6d6dd;max-width:62ch}
-.in ul{margin:0 0 16px;padding-left:20px;color:#d6d6dd}
-.in li{margin:4px 0}
-.in li b{color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0;list-style:none}
-.chips li{margin:0;padding:6px 11px;border-radius:9px;border:1px solid var(--line);font-size:14px;color:var(--ink)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);background:#1c1c22}
-.links .p{background:var(--c);border-color:var(--c);color:#111}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#1b1b21}
-.mail code{font:600 16px/1.3 Geist,system-ui,sans-serif;overflow-wrap:anywhere;flex:1 1 220px;user-select:all}
-.mail button{min-height:44px;padding:0 16px;border-radius:11px;border:0;background:var(--c);color:#111;font-weight:600}
-.note{font-size:14px;color:var(--mute);min-height:1.4em;margin:-4px 0 12px}
-
-@media (max-width:700px){
-  .bar .name{display:none}
-  .loc{display:none}
-  footer{grid-template-columns:auto 1fr;}
-  .bar{justify-self:end}
-  .hint{max-width:none}
-  .tag .l{font-size:14px;padding:6px 11px}
-}
-@media (max-width:600px){
-  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0;max-height:88vh}
-}
-@media (prefers-reduced-motion:reduce){
-  .tag .f{animation:none}
-  #field.ready .tag,.tag .l{transition:none}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='intro';setTimeout(()=>document.documentElement.classList.remove('intro'),3200)</script>
 </head>
 <body>
-<header>
-  <div class="who">
-    <div class="sel"><i></i><i></i><i></i><i></i><h1>Muhammad Abdullah</h1></div>
-    <p>AI/ML engineer building NLP, computer vision and privacy-first healthcare AI, from model training to live deployment.</p>
-  </div>
-  <p class="hint"><b>Click a tag</b> to open it, or press List to see everything at once.</p>
-</header>
-
-<main id="stage">
-  <div id="field" aria-label="Projects and sections"></div>
-  <div id="list" aria-label="All projects and sections"></div>
-</main>
-
-<footer>
-  <div class="logo" aria-hidden="true">MA</div>
-  <div class="bar">
-    <span class="name"><b>Muhammad Abdullah</b> · AI/ML engineer</span>
-    <button id="listBtn" type="button" aria-pressed="false">List</button>
-    <button id="hireBtn" class="hire" type="button">Hire me</button>
-  </div>
-  <span class="loc">Lahore, Pakistan</span>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19h14V5"/></symbol>
+<symbol id="top" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M5 8a8.5 8.5 0 1 1-1.5 8M5 2v6h6"/></symbol>
+<symbol id="cursor" viewBox="0 0 24 24"><path d="M4 3l7 18 2-8 8-2Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="progress"></div>
+<nav aria-label="Main">
+<a class="monogram" href="#home" aria-label="Muhammad Abdullah, home"><svg viewBox="0 0 32 32"><path d="m4.5 23 7-15H16L9 23zm9 0 6-15h1l7 15H23l-3-7-2 7Z"/></svg></a>
+<a href="#home" aria-current="page">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<main>
+<section id="home" aria-label="Introduction">
+<div class="composition">
+<div class="billboard" aria-hidden="true" data-draw="Type" data-time="115"><span>PORTFOLIO</span></div>
+<div class="model" data-draw="Object" data-time="260"><div id="stage"><img id="art" width="1120" height="1300" src="portrait.png" alt="Portrait of Muhammad Abdullah made of small white dots" fetchpriority="high"></div></div>
+<div class="identity">
+<div class="name" data-draw="Name" data-time="35">
+<div class="hello">Hello, I'm</div>
+<h1>Muhammad<br>Abdullah<span>.</span></h1>
+</div>
+<div class="role" data-draw="Role" data-time="1230"><span>AI/ML Engineer</span> <span>Full-Stack Cloud Dev</span></div>
+<p data-draw="Bio" data-time="1370">I build machine learning tools that translate sign language, protect patient privacy and spot early signs of equipment failure.</p>
+<div class="cta" data-draw="Button" data-time="1510"><a class="button" href="#work">View work <svg><use href="#next"/></svg></a></div>
+<div class="location" data-draw="Location" data-time="1620">Based in Lahore, Pakistan</div>
+</div>
+<aside class="stats" aria-label="Portfolio numbers" data-draw="Stats" data-time="1440">
+<a href="#work"><b>05</b>Projects</a>
+<a href="https://github.com/thecipher-dev?tab=repositories" target="_blank" rel="noopener"><b>08</b>Repositories</a>
+<a href="#about"><b>02</b>Core languages</a>
+</aside>
+</div>
+</section>
+<section id="work" class="wrap">
+<div class="pair lead">
+<div data-draw="Heading"><div class="eyebrow">Selected work</div><h2>Work that<br><em>ships.</em></h2></div>
+<div class="overview" data-draw="Summary"><p>Five projects across computer vision, language processing, time series and the web. Each one started with a question I wanted to answer.</p>
+<div class="totals"><div><strong>04</strong>ML projects</div><div><strong>01</strong>Web app</div><div><strong>08</strong>Repositories</div></div></div>
+</div>
+<div id="projects"></div>
+<details id="index"><summary>All repositories <span>08</span></summary><div class="repoList"></div></details>
+</section>
+<div class="tools" data-draw="Stack"><div class="wrap eyebrow">Tools I work with</div><div class="tape"><div>Python<i></i>C++<i></i>PyTorch<i></i>FastAPI<i></i>MediaPipe<i></i>React<i></i>SQL<i></i>Git<i></i>SHAP<i></i>OpenCV<i></i></div></div></div>
+<section class="wrap pair story" aria-label="Experience">
+<div data-draw="Heading"><div class="eyebrow">Beyond the code</div><h2>From data<br><em>to a demo.</em></h2>
+<div class="bigNum"><span id="counter">05</span>.</div><p>Five ways to find and redact personal details in clinical notes. One test set to compare them.</p></div>
+<div class="history">
+<div data-draw="Focus"><h3>AI/ML Engineer</h3><small>Full-Stack Cloud Developer</small></div>
+<div data-draw="Education"><h3>BS Artificial Intelligence</h3><small>University of Management and Technology</small></div>
+<div data-draw="Research"><h3>Clinical text privacy</h3><small>PrivyMed · Natural language processing</small></div>
+<div data-draw="Accessibility"><h3>Sign language translation</h3><small>SignBridge · Computer vision</small></div>
+<div data-draw="Time series"><h3>Failure prediction</h3><small>TurbineWatch · Time series</small></div>
+</div>
+</section>
+<section id="about" class="wrap">
+<div data-draw="Heading"><div class="eyebrow">About</div><h2>How I build<br><em>and what I test.</em></h2></div>
+<div class="pair bio">
+<p data-draw="Profile">I’m Muhammad Abdullah, an AI/ML engineer and full-stack cloud developer based in Lahore. I study artificial intelligence at UMT and work mainly in Python and C++.</p>
+<p data-draw="Process">I’m interested in what happens when a model makes a mistake. A missed name in a clinical note and a missed warning from a turbine need very different tests.</p>
+</div>
+<div class="aboutRow">
+<div data-draw="Skills"><div class="eyebrow">Education &amp; skills</div><h3>BS Artificial Intelligence</h3><small>UMT Lahore</small>
+<dl><div><dt>Languages</dt><dd>Python, C++</dd></div><div><dt>Vision</dt><dd>MediaPipe, OpenCV</dd></div><div><dt>ML</dt><dd>Transformers, SHAP, LSTM</dd></div><div><dt>Web</dt><dd>FastAPI, React, Quill</dd></div><div><dt>Data</dt><dd>SQL, SQLite, Jupyter</dd></div></dl></div>
+<div data-draw="Method"><div class="eyebrow">My process</div>
+<ol><li>Define the failure <small>What would a wrong prediction cost?</small></li><li>Start with a baseline <small>How far can a simple rule go?</small></li><li>Read the mistakes <small>Where does the model miss the signal?</small></li><li>Build an interface <small>Can someone else test it?</small></li></ol></div>
+<blockquote data-draw="Question">Which mistakes would we miss if we only looked at accuracy?<cite>01 / Model evaluation</cite></blockquote>
+</div>
+</section>
+<footer id="contact" class="wrap">
+<div data-draw="Contact"><div class="eyebrow">Contact</div><h2>Let's work<br><em>together.</em></h2>
+<p>For internships, research or a project idea, send me a message on LinkedIn.</p>
+<a class="button" href="https://www.linkedin.com/in/muhammad-abdullah-59b2b1381" rel="noopener" target="_blank">Get in touch <svg><use href="#out"/></svg></a></div>
+<div class="links" data-draw="Links">
+<a href="https://github.com/thecipher-dev" rel="noopener" target="_blank"><small>GitHub</small>@thecipher-dev <svg><use href="#out"/></svg></a>
+<a href="https://www.linkedin.com/in/muhammad-abdullah-59b2b1381" rel="noopener" target="_blank"><small>LinkedIn</small>Muhammad Abdullah <svg><use href="#out"/></svg></a>
+<a href="#work"><small>Portfolio</small>Selected work <svg><use href="#next"/></svg></a>
+</div>
+<div class="signoff" data-draw="Signoff">Lahore<br><em>Pakistan.</em><time></time></div>
+<div class="bottom"><span>© 2026 Muhammad Abdullah</span><a href="#home" aria-label="Back to top"><svg><use href="#top"/></svg></a></div>
 </footer>
-
-<dialog id="card" aria-labelledby="cardTitle">
-  <div class="in" id="cardBody"></div>
-  <button class="x" id="closeBtn" type="button" aria-label="Close">×</button>
+</main>
+<dialog id="visual" aria-labelledby="visual-title" aria-describedby="visual-caption">
+ <div class="visual-body">
+ <header><h3 id="visual-title"></h3><button type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5 5 19"/></svg></button></header>
+ <div id="visual-slot"></div>
+ <p id="visual-caption"></p>
+ </div>
 </dialog>
-
-<script>
-{
-const GH = 'https://github.com/thecipher-dev';
-const EMAIL = 'muhammadabduah26@gmail.com';
-const ITEMS = [
-  {id:'signbridge', label:'SignBridge', color:'#ffd23f', kind:'Project',
-   summary:'Translates sign language to speech, and speech back to sign.',
-   facts:[{n:'93.9%', l:'of signs right, from 11 people it had never seen (three models answering together)'},
-          {n:'89.9%', l:'right when the same clips play through the live app'},
-          {n:'250 + 40', l:'American signs and Pakistan Sign Language letters it reads'}],
-   body:['Sign to a webcam and it follows 94 points on your hands, body and lips, names each sign, and says the sentence aloud. When someone answers, a 3D signer signs it back.',
-         'It puts American Sign Language and the under-resourced Pakistan Sign Language in one tool. A research prototype: one sign at a time.'],
-   stack:['Python','MediaPipe','LSTM','Text to speech'],
-   links:[{t:'Visit the project page', h:'https://thecipher-dev.github.io/Sign-language/'},{t:'See the code', h:GH+'/Sign-language'}]},
-  {id:'privymed', label:'PrivyMed', color:'#3ddc97', kind:'Project',
-   summary:'Finds personal details in clinical text and covers them.',
-   facts:[{n:'0.995', l:'F1 on familiar note formats, fine-tuned DeBERTa-v3'},
-          {n:'0.85', l:'F1 on writing styles it had never seen'},
-          {n:'6', l:'systems compared, from hand-written rules to a local LLM'}],
-   body:['I compared regex rules, Microsoft Presidio, fine-tuned RoBERTa and DeBERTa, a local language model and a hybrid, all scored once on the same frozen test sets. F1 runs from 0 to 1, where 1 means nothing missed and nothing covered by mistake.',
-         'Details can be masked, labelled or swapped for realistic stand-ins, with the rest of the text kept exactly. All patient data in the project is synthetic. A research prototype, not a certified privacy tool.'],
-   stack:['PyTorch','Hugging Face Transformers','Presidio','ONNX','FastAPI','React'],
-   links:[{t:'Try the demo', h:'https://huggingface.co/spaces/faceabdu11aahh/privymed'},{t:'See the code', h:GH+'/privymedAI'}]},
-  {id:'fetalguard', label:'FetalGuard AI', color:'#ff7eb6', kind:'Project',
-   summary:'Sorts the heart-rate records of unborn babies into normal, suspect and pathological, and shows why.',
-   facts:[{n:'93.9%', l:'balanced accuracy, with no exam split between training and test'},
-          {n:'32 of 35', l:'pathological records caught'},
-          {n:'3', l:'CTG datasets in version 2, including real birth outcomes'}],
-   body:['Four classifiers with class balancing, cross-validated model selection, calibration and SHAP explanations, behind a FastAPI backend and a React dashboard. The first version scored 96.5%, but its test split let parts of the same exam leak in; version 2 fixed that and reports its weak spots openly.',
-         'A team project for a machine learning course. A research prototype, not a medical device.'],
-   stack:['Python','XGBoost','LightGBM','SHAP','FastAPI','React'],
-   links:[{t:'Open the web demo', h:'https://thecipher-dev.github.io/FetalGuard-AI-v2/'},{t:'See the code', h:GH+'/FetalGuard-AI-v2'}]},
-  {id:'turbinewatch', label:'TurbineWatch', color:'#5ab0ff', kind:'Project',
-   summary:'Looks through a machine\u2019s old readings and shows which breakdowns gave a warning, and how long before.',
-   facts:[],
-   body:['The chart and sample report use the public records of a real air compressor (MetroPT-3). The live demo replays NASA\u2019s simulated C-MAPSS engines, with forecasts calculated in advance.',
-         'An educational simulation, not for real maintenance decisions. The app, model and training code are private; the demo and a small Python reader are public.'],
-   stack:['Python','Time series','Remaining useful life'],
-   links:[{t:'Open the demo', h:'https://thecipher-dev.github.io/turbinewatch/'},{t:'See the repository', h:GH+'/turbinewatch'}]},
-  {id:'ajaia', label:'Ajaia Docs', color:'#b49bff', kind:'Project',
-   summary:'A document editor in the style of Google Docs. You decide who can view and who can edit.',
-   facts:[],
-   body:['Write with headings, lists and formatting, or import a text, Markdown or Word file. Your work saves itself. The server checks every request, so someone with view access can\u2019t change anything.',
-         'Sign-in is a demo: pick a test user, no password needed.'],
-   stack:['FastAPI','Quill','Postgres','Vercel'],
-   links:[{t:'Open the editor', h:'https://ajaia-docs-alpha-steel.vercel.app'},{t:'See the code', h:GH+'/ajaia-docs'}]},
-  {id:'about', label:'About me', color:'#f2f2f2', kind:'About',
-   summary:'AI/ML engineer in Lahore, Pakistan, and AI Lab instructor at UMT.',
-   facts:[],
-   body:['I build practical machine-learning systems, from model training to live deployment, with a focus on NLP, privacy-preserving AI for healthcare, and accessibility.'],
-   list:[['Software that reads','models that find, sort or hide details in text, tested on writing they haven\u2019t seen before.'],
-         ['Software that sees','apps that follow hands, bodies and faces through an ordinary webcam.'],
-         ['AI apps, front to back','a Python API, a database and a React dashboard around the model.'],
-         ['Websites','from the first page to a live link.']],
-   links:[{t:'Get in touch', open:'contact'}]},
-  {id:'skills', label:'Skills', color:'#2ee6d6', kind:'Skills',
-   summary:'I work mostly in Python.',
-   facts:[],
-   stack:['Python','PyTorch','TensorFlow','scikit-learn','XGBoost','Hugging Face Transformers','Presidio','ONNX','MediaPipe','FastAPI','Postgres','React','Git'],
-   links:[]},
-  {id:'contact', label:'Contact', color:'#ff5a1f', kind:'Contact',
-   summary:'Hiring, or need something built?',
-   facts:[],
-   body:['Write to me about a job, a freelance project or anything you saw here.'],
-   email:true,
-   links:[{t:'GitHub', h:GH},{t:'LinkedIn', h:'https://www.linkedin.com/in/muhammad-abdullah-59b2b1381'}]}
-];
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const field = $('field'), list = $('list'), stage = $('stage'), dlg = $('card'), body = $('cardBody');
-
-// small seeded random so every visit lays out the same way
-let seed = 7;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-const arrow = c => `<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5 18 10l-7.2 1.8L7 19.5Z" fill="${c}" stroke="#0b0b0e" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-
-field.innerHTML = ITEMS.map(it => {
-  const a = () => (rnd() * 2 - 1) * 14 + 'px';
-  return `<button class="tag" type="button" data-id="${it.id}" style="--c:${it.color};--d:${(5 + rnd() * 5).toFixed(1)}s;--dl:-${(rnd() * 6).toFixed(1)}s;--x1:${a()};--y1:${a()};--x2:${a()};--y2:${a()}"><span class="f">${arrow(it.color)}<span class="l">${esc(it.label)}</span></span></button>`;
-}).join('');
-
-list.innerHTML = ITEMS.map(it => `<button class="row" type="button" data-id="${it.id}" style="--c:${it.color}"><i></i><span><b>${esc(it.label)}</b><small>${esc(it.summary)}</small></span></button>`).join('');
-
-const jitter = ITEMS.map(() => [rnd(), rnd()]);
-const order = [0, 5, 1, 6, 2, 7, 3, 4]; // spread long and short labels across cells
-
-function layout() {
-  const W = field.clientWidth, H = field.clientHeight;
-  if (!W || !H) return;
-  const cols = W >= 900 ? 4 : W >= 520 ? 3 : 2;
-  const rows = Math.ceil(ITEMS.length / cols);
-  const cw = W / cols, ch = H / rows, pad = 16;
-  const tags = [...field.children];
-  order.forEach((idx, slot) => {
-    const el = tags[idx];
-    const tw = el.offsetWidth, th = el.offsetHeight;
-    const col = slot % cols, row = Math.floor(slot / cols);
-    const shift = (row % 2) * cw * 0.18;
-    const fx = Math.max(0, cw - tw - pad * 2), fy = Math.max(0, ch - th - pad * 2);
-    let x = col * cw + pad + jitter[idx][0] * fx + shift;
-    let y = row * ch + pad + jitter[idx][1] * fy;
-    x = Math.min(Math.max(pad, x), W - tw - pad);
-    y = Math.min(Math.max(pad, y), H - th - pad);
-    el.style.left = x + 'px';
-    el.style.top = y + 'px';
-  });
-  requestAnimationFrame(() => field.classList.add('ready'));
-}
-const layoutObserver = new ResizeObserver(layout);
-layoutObserver.observe(field);
-
-let opener = null;
-function card(it) {
-  const facts = it.facts.length ? `<div class="facts">${it.facts.map(f => `<div><b>${esc(f.n)}</b><span>${esc(f.l)}</span></div>`).join('')}</div>` : '';
-  const paras = (it.body || []).map(p => `<p>${esc(p)}</p>`).join('');
-  const lst = it.list ? `<ul>${it.list.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>` : '';
-  const chips = it.stack ? `<ul class="chips" aria-label="Tools">${it.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
-  const mail = it.email ? `<div class="mail"><code id="mailText">${esc(EMAIL)}</code><button type="button" id="copyBtn">Copy email</button></div><p class="note" id="copyNote" aria-live="polite"></p>` : '';
-  const links = it.links.map((l, i) => l.open
-    ? `<button type="button" class="${i ? '' : 'p'}" data-open="${l.open}">${esc(l.t)}</button>`
-    : `<a class="${i ? '' : 'p'}" href="${esc(l.h)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('');
-  return `<div class="kind"><i></i>${esc(it.kind)}</div><h2 id="cardTitle">${esc(it.label)}</h2><p class="sum">${esc(it.summary)}</p>${facts}${paras}${lst}${chips}${mail}<div class="links">${links}</div>`;
-}
-
-function openCard(id, from) {
-  const it = ITEMS.find(i => i.id === id);
-  if (!it) return;
-  if (from) opener = from;
-  dlg.style.setProperty('--c', it.color);
-  body.innerHTML = card(it);
-  body.scrollTop = 0;
-  if (!dlg.open) dlg.showModal();
-  $('closeBtn').focus();
-}
-function closeCard() { if (dlg.open) dlg.close(); }
-
-dlg.addEventListener('close', () => { if (opener && document.contains(opener)) opener.focus(); });
-dlg.addEventListener('click', e => { if (e.target === dlg) closeCard(); });
-$('closeBtn').addEventListener('click', closeCard);
-
-body.addEventListener('click', async e => {
-  const o = e.target.closest('[data-open]');
-  if (o) { openCard(o.dataset.open); return; }
-  if (e.target.id === 'copyBtn') {
-    const note = $('copyNote');
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      note.textContent = 'Copied. Paste it into your email app.';
-    } catch {
-      note.textContent = 'Couldn\u2019t copy here. Select the address above and copy it.';
-    }
-  }
-});
-
-stage.addEventListener('click', e => {
-  const b = e.target.closest('[data-id]');
-  if (b) openCard(b.dataset.id, b);
-});
-
-function toggleList() {
-  const on = !stage.classList.contains('listing');
-  stage.classList.toggle('listing', on);
-  $('listBtn').setAttribute('aria-pressed', on);
-  $('listBtn').textContent = on ? 'Canvas' : 'List';
-  if (!on) layout();
-}
-$('listBtn').addEventListener('click', toggleList);
-$('hireBtn').addEventListener('click', e => openCard('contact', e.currentTarget));
-
-if (document.fonts) document.fonts.ready.then(layout);
-}
-</script>
+<div id="collaborators" aria-hidden="true"></div>
+<div class="dock" aria-label="Animation controls" role="group">
+<button id="collab" aria-pressed="true" aria-label="Show cursors"><svg><use href="#cursor"/></svg><span>8 cursors</span></button>
+<button id="motion" aria-label="Pause motion"><svg><use href="#pause"/></svg><span>Motion on</span></button>
+<button id="replay" aria-label="Play 1 minute tour" title="Scroll through the whole page"><svg><use href="#play"/></svg><span>Tour</span></button>
+</div>
+<script src="app.js"></script>
+<script src="portrait.js"></script>
+<script src="scene.js"></script>
+<script src="handmesh.js"></script>
+<script src="babymesh.js"></script>
+<script src="projects3d.js"></script>
 </body>
 </html>
+
