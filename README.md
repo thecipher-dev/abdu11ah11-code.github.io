@@ -1,6 +1,6 @@
 # Muhammad Abdullah, portfolio
 
-**Live site:** https://thecipher-dev.github.io/abdu11ah11-code.github.io/
+**Live site:** https://thecipher-dev.github.io/
 
 A dark page with a portrait made of moving dots and five projects, shown one at a time. Each project has a 3D scene that explains it in three steps.
 
