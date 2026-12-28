@@ -45,7 +45,8 @@ h1{margin:0;font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:700;le
 /* canvas of tags */
 main{flex:1;position:relative;margin:0 max(5vw,16px);min-height:300px}
 #field{position:absolute;inset:0}
-.tag{position:absolute;left:0;top:0;border:0;background:none;padding:0;transition:left .5s,top .5s}
+.tag{position:absolute;left:0;top:0;border:0;background:none;padding:0}
+#field.ready .tag{transition:left .5s,top .5s}
 .tag .f{display:block;animation:drift var(--d) ease-in-out var(--dl) infinite alternate}
 .tag svg{display:block;width:20px;height:22px;filter:none}
 .tag .l{display:block;margin:-4px 0 0 14px;padding:7px 13px;border-radius:10px;background:var(--c);color:#111;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .15s}
@@ -116,7 +117,7 @@ h2{margin:8px 44px 6px 0;font-size:clamp(30px,4vw,38px);line-height:1.05;letter-
 }
 @media (prefers-reduced-motion:reduce){
   .tag .f{animation:none}
-  .tag,.tag .l{transition:none}
+  #field.ready .tag,.tag .l{transition:none}
 }
 </style>
 </head>
@@ -257,6 +258,7 @@ function layout() {
     el.style.left = x + 'px';
     el.style.top = y + 'px';
   });
+  requestAnimationFrame(() => field.classList.add('ready'));
 }
 const layoutObserver = new ResizeObserver(layout);
 layoutObserver.observe(field);
