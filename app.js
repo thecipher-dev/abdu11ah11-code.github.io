@@ -46,7 +46,7 @@ const demos=[
 // Live demos, in the same order as projects. Ajaia Docs has its link in projects.
 const liveDemos=['https://thecipher-dev.github.io/Sign-language/','https://huggingface.co/spaces/faceabdu11aahh/privymed','https://thecipher-dev.github.io/turbinewatch/','https://thecipher-dev.github.io/FetalGuard-AI-v2/',null];
 const repoBase='https://github.com/thecipher-dev/';
-const repositories=[...projects.map(p=>p[2]),projects[3][6][1],'abdu11ah11-code','thecipher-dev.github.io'];
+const repositories=[...projects.map(p=>p[2]),projects[3][6][1],'thecipher-dev','thecipher-dev.github.io'];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const link=(name,url)=>'<a href="'+(url.startsWith('https:')?url:repoBase+url)+'" target="_blank" rel="noopener">'+name+icon('out')+'</a>';
 $('#projects').innerHTML=projects.map(([name,field,repo,question,features,stack,extra],i)=>`
