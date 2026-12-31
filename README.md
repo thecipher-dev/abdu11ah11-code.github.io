@@ -4,7 +4,17 @@
 
 A dark page with a portrait made of moving dots and five projects, shown one at a time. Each project has a 3D scene that explains it in three steps.
 
-Static files, no build step. Open `index.html` through any web server.
+## Preview locally
+
+The site is static and needs no build step. From the repository root, start a local server with Python 3.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local portfolio](http://127.0.0.1:8000/) and select **View work** to check the five projects. Keep the server running while you browse. Press Ctrl+C to stop it.
+
+## Project files
 
 - `index.html`: text, biography and contact links.
 - `app.js`: projects, links, step captions, text animations and the tour.
