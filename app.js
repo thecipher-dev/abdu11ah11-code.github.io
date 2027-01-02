@@ -48,7 +48,7 @@ const liveDemos=['https://thecipher-dev.github.io/Sign-language/','https://huggi
 const repoBase='https://github.com/thecipher-dev/';
 const repositories=[...projects.map(p=>p[2]),projects[3][6][1],'thecipher-dev','thecipher-dev.github.io'];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const link=(name,url)=>'<a href="'+(url.startsWith('https:')?url:repoBase+url)+'" target="_blank" rel="noopener">'+name+icon('out')+'</a>';
+const link=(name,url,project)=>'<a '+(project?'aria-label="'+name+' for '+project+'" ':'')+'href="'+(url.startsWith('https:')?url:repoBase+url)+'" target="_blank" rel="noopener">'+name+icon('out')+'</a>';
 $('#projects').innerHTML=projects.map(([name,field,repo,question,features,stack,extra],i)=>`
 <article data-draw="Project ${i+1}">
 <div class="num"><b>0${i+1}</b><small>${field}</small></div>
@@ -61,7 +61,7 @@ $('#projects').innerHTML=projects.map(([name,field,repo,question,features,stack,
 <p data-draw="Question">${question}</p>
 <ul>${features.map(f=>'<li data-draw="Text">'+f+'</li>').join('')}</ul>
 <div class="projectBottom" data-draw="Stack"><div class="tags">${stack.map(s=>'<span class="tag">'+s+'</span>').join('')}</div>
-<div class="projectLinks">${liveDemos[i]?link('Live demo',liveDemos[i]):''}${extra?link(...extra):''}${link('GitHub',repo)}</div></div>
+<div class="projectLinks">${liveDemos[i]?link('Live demo',liveDemos[i],name):''}${extra?link(...extra,name):''}${link('GitHub',repo,name)}</div></div>
 </article>`).join('');
 $('.repoList').innerHTML=repositories.map(repo=>link(repo,repo)).join('');
 const visual=$('#visual');
