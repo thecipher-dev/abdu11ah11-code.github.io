@@ -22,8 +22,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='intro';setTimeout(()=>document.documentElement.classList.remove('intro'),3200)</script>
+<style>
+.skip-work{position:fixed;top:12px;left:12px;z-index:60;background:#fff;color:#111;padding:12px;transform:translateY(-150%)}
+.skip-work:focus{transform:none}
+</style>
 </head>
 <body>
+<a href="#work" class="skip-work">Skip to projects</a>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -61,7 +66,7 @@
 </aside>
 </div>
 </section>
-<section id="work" class="wrap">
+<section id="work" class="wrap" tabindex="-1">
 <div class="pair lead">
 <div data-draw="Heading"><div class="eyebrow">Selected work</div><h2>Work that<br><em>ships.</em></h2></div>
 <div class="overview" data-draw="Summary"><p>Five projects across computer vision, language processing, time series and the web. Each one started with a question I wanted to answer.</p>
