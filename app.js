@@ -309,7 +309,12 @@ replay.onclick=()=>{
  root.classList.add('tour');replay.innerHTML=icon('pause')+'<span>Stop</span>';
  replay.setAttribute('aria-label','Stop tour');replay.title='Stop tour'
 };
-for(const ev of ['wheel','touchmove','resize','keydown'])window.addEventListener(ev,stopTour,{passive:true});
+for(const ev of ['wheel','touchmove','resize'])window.addEventListener(ev,stopTour,{passive:true});
+window.addEventListener('keydown',e=>{
+ // Let the tour button handle its own keyboard activation in onclick.
+ if(e.target===replay&&(e.key==='Enter'||e.key===' '))return;
+ stopTour();
+});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#replay'))stopTour()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTour()});
 reduce.addEventListener('change',e=>{stopTour();motion.paused=e.matches;sync()});
